@@ -1,0 +1,47 @@
+:root {
+  --bg-primary:      #F7F5F0;
+  --bg-secondary:    #FFFFFF;
+  --bg-tertiary:     #EDEAE3;
+  --bg-card:         #FFFFFF;
+  --bg-sidebar:      #1A1A2E;
+  --bg-hover:        #F0EDE6;
+
+  --text-primary:    #1A1814;
+  --text-secondary:  #5A5650;
+  --text-tertiary:   #9A9590;
+  --text-inverse:    #F7F5F0;
+  --text-on-dark:    #E8E4DC;
+
+  --accent-primary:  #2D6A4F;
+  --accent-light:    #52B788;
+  --accent-dark:     #1B4332;
+  --accent-glow:     rgba(45, 106, 79, 0.15);
+
+  --warning:         #E76F51;
+  --warning-light:   #FFF0EB;
+  --info:            #457B9D;
+  --info-light:      #EBF4FA;
+  --success:         #2D6A4F;
+  --success-light:   #EBF5F0;
+  --danger:          #C0392B;
+  --danger-light:    #FDECEA;
+
+  --border:          #DEDAD2;
+  --border-strong:   #C8C4BB;
+  --shadow-sm:       0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:       0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:       0 12px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+
+  --radius-sm:       6px;
+  --radius-md:       10px;
+  --radius-lg:       16px;
+  --radius-xl:       24px;
+
+  --font-display:    'Playfair Display', Georgia, serif;
+  --font-body:       'DM Sans', 'Segoe UI', sans-serif;
+  --font-mono:       'JetBrains Mono', 'Fira Code', monospace;
+
+  --sidebar-width:   240px;
+  --topbar-height:   60px;
+  --transition:      0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}

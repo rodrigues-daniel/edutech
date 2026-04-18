@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech — Concursos Públicos</title>
+    <link id="theme-link" rel="stylesheet" href="/css/light.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" role="navigation" aria-label="Menu principal">
+
+    <div class="sb-brand">
+        <div class="sb-brand-name">EduTech</div>
+        <div class="sb-brand-tag">Concursos Públicos</div>
+    </div>
+
+    <nav class="sb-nav">
+
+        <div class="sb-group-label">Estudo</div>
+
+        <a class="sb-item" data-route="dashboard" href="#dashboard">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+        </span>
+            Dashboard
+        </a>
+
+        <a class="sb-item" data-route="questions" href="#questions">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </span>
+            Questões
+        </a>
+
+        <a class="sb-item" data-route="simulados" href="#simulados">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </span>
+            Simulados
+        </a>
+
+        <a class="sb-item" data-route="revision" href="#revision">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </span>
+            Revisão Espaçada
+        </a>
+
+        <a class="sb-item" data-route="theory" href="#theory">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </span>
+            Teoria
+        </a>
+
+        <div class="sb-group-label">Memorização</div>
+
+        <a class="sb-item" data-route="palace" href="#palace">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </span>
+            Palácio da Memória
+        </a>
+
+        <a class="sb-item" data-route="pomodoro" href="#pomodoro">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+            Pomodoro
+        </a>
+
+        <div class="sb-group-label">Inteligência</div>
+
+        <a class="sb-item" data-route="chat" href="#chat">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </span>
+            Chat IA
+        </a>
+
+        <a class="sb-item" data-route="generate" href="#generate">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+            Gerador IA
+        </a>
+
+        <a class="sb-item" data-route="agent" href="#agent">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+          </svg>
+        </span>
+            Agente
+        </a>
+
+    </nav>
+
+    <div class="sb-footer">
+        <div class="sb-user">
+            <div class="sb-avatar" id="sb-av">U</div>
+            <span id="sb-uid">—</span>
+        </div>
+    </div>
+
+</aside>
+
+<!-- Main -->
+<div class="main">
+
+    <header class="topbar" role="banner">
+        <h1 class="topbar-title" id="page-title">Dashboard</h1>
+        <div class="topbar-actions">
+            <button class="btn-icon" id="btn-theme" title="Alternar tema" aria-label="Alternar tema claro/escuro">◑</button>
+            <a href="/pages/admin.html">
+                <button class="btn-icon" title="Painel Admin" aria-label="Painel Admin">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+                    </svg>
+                </button>
+            </a>
+        </div>
+    </header>
+
+    <main id="view" role="main" aria-live="polite"></main>
+
+</div>
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>

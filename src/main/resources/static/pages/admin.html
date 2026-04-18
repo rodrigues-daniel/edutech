@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EduTech — Admin</title>
+    <link id="theme-css" rel="stylesheet" href="/css/light.css">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:14px}
+        .sidebar{width:220px;min-height:100vh;background:var(--sidebar);display:flex;flex-direction:column;flex-shrink:0}
+        .sb-brand{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,0.06)}
+        .sb-brand-name{font-size:17px;font-weight:600;color:#fb923c;letter-spacing:-.2px}
+        .sb-brand-sub{font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;letter-spacing:.8px;text-transform:uppercase}
+        .sb-section{padding:12px 0 0}
+        .sb-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.22);padding:0 16px;margin-bottom:4px}
+        .sb-item{display:flex;align-items:center;gap:9px;padding:8px 16px;color:var(--sidebar-text);cursor:pointer;font-size:13px;border-left:2px solid transparent;transition:all .15s;text-decoration:none}
+        .sb-item:hover{color:var(--sidebar-active);background:var(--sidebar-hover)}
+        .sb-item.active{color:var(--sidebar-active);background:var(--sidebar-hover);border-left-color:#fb923c}
+        .sb-icon{width:15px;text-align:center;opacity:.7}
+        .sb-footer{margin-top:auto;padding:14px 16px;border-top:1px solid rgba(255,255,255,0.06)}
+        .wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+        .topbar{height:54px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:10px;flex-shrink:0}
+        .topbar-title{font-size:15px;font-weight:500;flex:1}
+        .icon-btn{width:32px;height:32px;border:1px solid var(--border2);background:transparent;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--text2);transition:all .15s}
+        .icon-btn:hover{border-color:#fb923c;color:#fb923c}
+        #view{flex:1;overflow-y:auto;padding:24px}
+        .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px}
+        .card-title{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:.3px;text-transform:uppercase;margin-bottom:14px}
+        .stat-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+        .stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+        .stat-v{font-size:28px;font-weight:600;line-height:1}
+        .stat-l{font-size:11px;color:var(--text3);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
+        .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        @media(max-width:820px){.grid2{grid-template-columns:1fr}.sidebar{display:none}}
+        .inp{width:100%;padding:9px 11px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13.5px;font-family:inherit;outline:none;transition:border-color .15s;display:block}
+        .inp:focus{border-color:#fb923c}
+        textarea.inp{resize:vertical;min-height:80px}
+        label{display:block;font-size:11px;font-weight:600;color:var(--text2);letter-spacing:.4px;text-transform:uppercase;margin-bottom:5px;margin-top:12px}
+        label:first-child{margin-top:0}
+        .btn-accent{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:#fb923c;border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:opacity .15s}
+        .btn-accent:hover{opacity:.85}
+        .btn-accent:disabled{opacity:.45;cursor:not-allowed}
+        .btn-ghost{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:transparent;border:1px solid var(--border2);border-radius:10px;color:var(--text2);font-size:13px;cursor:pointer;transition:all .15s}
+        .btn-ghost:hover{border-color:#fb923c;color:#fb923c}
+        .btn-del{padding:5px 11px;background:var(--danger-bg);border:1px solid var(--danger);border-radius:7px;color:var(--danger);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+        .btn-del:hover{background:var(--danger);color:#fff}
+        .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+        .badge-ok{background:var(--ok-bg);color:var(--ok)}
+        .badge-warn{background:var(--warn-bg);color:var(--warn)}
+        .badge-danger{background:var(--danger-bg);color:var(--danger)}
+        .badge-info{background:var(--info-bg);color:var(--info)}
+        .tbl{width:100%;border-collapse:collapse;font-size:13px}
+        .tbl th{text-align:left;padding:8px 10px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+        .tbl td{padding:11px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+        .tbl tr:last-child td{border-bottom:none}
+        .tbl tr:hover td{background:var(--surface2)}
+        .drop-zone{border:2px dashed var(--border2);border-radius:12px;padding:36px;text-align:center;cursor:pointer;transition:all .15s;background:var(--surface2)}
+        .drop-zone:hover,.drop-zone.over{border-color:#fb923c;background:var(--warn-bg)}
+        .dz-icon{font-size:32px;margin-bottom:10px}
+        .dz-text{font-size:13px;color:var(--text2);line-height:1.6}
+        .ingest-res{padding:14px;border-radius:10px;margin-top:14px;font-size:13.5px;display:none}
+        .ingest-ok{background:var(--ok-bg);border:1px solid var(--ok);color:var(--ok)}
+        .ingest-err{background:var(--danger-bg);border:1px solid var(--danger);color:var(--danger)}
+        .ingest-log{margin-top:8px;font-size:11.5px;max-height:140px;overflow-y:auto;line-height:1.6;opacity:.8}
+        .pager{display:flex;gap:6px;margin-top:14px;justify-content:flex-end}
+        .pager-btn{min-width:32px;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text2);cursor:pointer;font-size:13px;transition:all .15s}
+        .pager-btn:hover,.pager-btn.on{border-color:#fb923c;color:#fb923c}
+        .pager-btn:disabled{opacity:.35;cursor:not-allowed}
+        .chat-box{background:var(--surface2);border-radius:10px;padding:12px;min-height:260px;max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+        .msg{display:flex}
+        .msg-user{justify-content:flex-end}
+        .msg-assistant{justify-content:flex-start}
+        .bubble{max-width:78%;padding:9px 13px;border-radius:12px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+        .msg-user .bubble{background:#fb923c;color:#fff;border-bottom-right-radius:3px}
+        .msg-assistant .bubble{background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:3px}
+        .streaming .bubble::after{content:'▋';animation:blink .7s steps(1) infinite}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+        .chat-row{display:flex;gap:8px;align-items:flex-end}
+        .chat-input{flex:1;padding:9px 12px;border:1px solid var(--border2);border-radius:10px;background:var(--surface);color:var(--text);font-family:inherit;font-size:13.5px;resize:none;outline:none;transition:border-color .15s}
+        .chat-input:focus{border-color:#fb923c}
+        .chat-send{width:38px;height:38px;background:#fb923c;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;transition:opacity .15s}
+        .chat-send:hover{opacity:.85}
+        .chat-send:disabled{opacity:.4;cursor:not-allowed}
+        .spin-wrap{display:flex;justify-content:center;align-items:center;height:100px}
+        .spinner{width:22px;height:22px;border:2px solid var(--border2);border-top-color:#fb923c;border-radius:50%;animation:sp .7s linear infinite}
+        @keyframes sp{to{transform:rotate(360deg)}}
+        #toasts{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:7px;z-index:9999}
+        .toast{padding:10px 16px;border-radius:10px;font-size:13px;font-weight:500;background:var(--sidebar);color:var(--sidebar-active);box-shadow:var(--shadow2);opacity:0;transform:translateX(16px);transition:all .25s;max-width:300px;border-left:3px solid transparent}
+        .toast.in{opacity:1;transform:translateX(0)}
+        .toast-ok,.toast-success{border-left-color:var(--ok)}
+        .toast-danger,.toast-error{border-left-color:var(--danger)}
+        .toast-info{border-left-color:var(--info)}
+        .empty{text-align:center;padding:32px;color:var(--text3);font-size:13px}
+        .frow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sb-brand">
+        <div class="sb-brand-name">EduTech</div>
+        <div class="sb-brand-sub">Painel Admin</div>
+    </div>
+    <nav class="sb-section">
+        <div class="sb-label">Gestão</div>
+        <a class="sb-item" data-route="dashboard" onclick="go('dashboard')"><span class="sb-icon">◎</span>Dashboard</a>
+        <a class="sb-item" data-route="ingest"    onclick="go('ingest')"><span class="sb-icon">⬆</span>Upload JSON</a>
+        <a class="sb-item" data-route="questions" onclick="go('questions')"><span class="sb-icon">✦</span>Questões</a>
+        <a class="sb-item" data-route="theory"    onclick="go('theory')"><span class="sb-icon">☰</span>Teoria</a>
+    </nav>
+    <nav class="sb-section">
+        <div class="sb-label">IA</div>
+        <a class="sb-item" data-route="aichat"      onclick="go('aichat')"><span class="sb-icon">◈</span>Chat admin</a>
+        <a class="sb-item" data-route="embeddings"  onclick="go('embeddings')"><span class="sb-icon">⬡</span>Embeddings</a>
+    </nav>
+    <div class="sb-footer">
+        <a href="/pages/index.html" style="font-size:12px;color:rgba(255,255,255,0.3);text-decoration:none">← Voltar ao app</a>
+    </div>
+</aside>
+
+<div class="wrap">
+    <header class="topbar">
+        <span class="topbar-title" id="page-title">Dashboard</span>
+        <button class="icon-btn" id="btn-theme">◑</button>
+    </header>
+    <main id="view"></main>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+    const THEME_KEY='et-theme';
+    function applyTheme(t){document.getElementById('theme-css').href='/css/'+t+'.css';localStorage.setItem(THEME_KEY,t);const b=document.getElementById('btn-theme');if(b)b.textContent=t==='light'?'◑':'◐'}
+    function toggleTheme(){applyTheme(localStorage.getItem(THEME_KEY)==='dark'?'light':'dark')}
+    const _routes={};
+    function route(h,fn){_routes[h]=fn}
+    function go(h){location.hash=h}
+    function handleRoute(){const h=location.hash.replace('#','')||'dashboard';const el=document.getElementById('view');if(!el)return;const fn=_routes[h];if(fn)fn(el);else el.innerHTML='<p class="empty">Página não encontrada.</p>';document.querySelectorAll('[data-route]').forEach(n=>n.classList.toggle('active',n.dataset.route===h));document.getElementById('page-title').textContent=document.querySelector('[data-route="'+h+'"]')?.textContent.trim()||h}
+    window.addEventListener('hashchange',handleRoute);
+    async function api(path,opts={}){const r=await fetch('/api'+path,{headers:{'Content-Type':'application/json'},...opts});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||r.statusText)}return r.json()}
+    const POST=(p,b)=>api(p,{method:'POST',body:JSON.stringify(b)});
+    const DEL=(p)=>api(p,{method:'DELETE'});
+    function toast(msg,type='info'){let c=document.getElementById('toasts');const t=document.createElement('div');t.className='toast toast-'+type;t.textContent=msg;c.appendChild(t);requestAnimationFrame(()=>t.classList.add('in'));setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),280)},3400)}
+    function spin(el){el.innerHTML='<div class="spin-wrap"><span class="spinner"></span></div>'}
+    function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+    function badge(d){const m={EASY:['Fácil','ok'],MEDIUM:['Médio','warn'],HARD:['Difícil','danger']};const[l,c]=m[d]||['—',''];return`<span class="badge badge-${c}">${l}</span>`}
+    function fmtDate(s){if(!s)return'—';return new Date(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})}
+
+    function mountChat(container,sessionId){
+      container.innerHTML=`<div class="chat-box" id="cb-${sessionId}"></div><div class="chat-row"><textarea class="chat-input" id="ci-${sessionId}" rows="1" placeholder="Pergunte algo…"></textarea><button class="chat-send" id="cs-${sessionId}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>`;
+      const box=document.getElementById('cb-'+sessionId),inp=document.getElementById('ci-'+sessionId),btn=document.getElementById('cs-'+sessionId);
+      function addMsg(role,text,streaming){const d=document.createElement('div');d.className='msg msg-'+role+(streaming?' streaming':'');d.innerHTML=`<div class="bubble">${esc(text)}</div>`;box.appendChild(d);box.scrollTop=box.scrollHeight;return d.querySelector('.bubble')}
+      function streamChat(sid,msg,{onToken,onDone,onError}){const es=new EventSource('/api/ai/chat/stream?sessionId='+encodeURIComponent(sid)+'&message='+encodeURIComponent(msg));es.onmessage=e=>{if(e.data==='[DONE]'){es.close();onDone?.()}else onToken?.(e.data)};es.onerror=err=>{es.close();onError?.(err)};return()=>es.close()}
+      async function send(){const text=inp.value.trim();if(!text||btn.disabled)return;inp.value='';inp.style.height='auto';btn.disabled=true;addMsg('user',text);const bubble=addMsg('assistant','',true);let acc='';streamChat(sessionId,text,{onToken:tk=>{acc+=tk;bubble.textContent=acc;box.scrollTop=box.scrollHeight},onDone:()=>{bubble.closest('.msg').classList.remove('streaming');btn.disabled=false;inp.focus()},onError:()=>{bubble.textContent='Erro.';bubble.style.color='var(--danger)';btn.disabled=false}})}
+      btn.addEventListener('click',send);
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+      inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,130)+'px'});
+    }
+
+    route('dashboard',async el=>{
+      spin(el);
+      try{const d=await api('/admin/dashboard');
+        el.innerHTML=`<div class="stat-row">${[{v:d.totalQuestions||0,l:'Questões'},{v:d.totalEmbeddings||0,l:'Embeddings'},{v:d.totalAiSessions||0,l:'Sessões IA'},{v:d.totalSimulados||0,l:'Simulados'},{v:d.totalPalaces||0,l:'Palácios'}].map(s=>`<div class="stat"><div class="stat-v">${s.v}</div><div class="stat-l">${s.l}</div></div>`).join('')}</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Ações rápidas</div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <button class="btn-accent" onclick="go('ingest')" style="justify-content:flex-start">⬆ Upload de questões JSON</button>
+              <button class="btn-ghost" onclick="go('questions')">✦ Gerenciar questões</button>
+              <button class="btn-ghost" onclick="go('aichat')">◈ Chat com a IA</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Formato JSON esperado</div>
+            <pre style="font-size:11.5px;line-height:1.7;color:var(--text2);overflow-x:auto;white-space:pre-wrap">[{
+      "content": "Enunciado da questão",
+      "subject": "Direito Constitucional",
+      "topic": "Direitos Fundamentais",
+      "difficulty": "MEDIUM",
+      "source": "CESPE 2023",
+      "correctAlternativeId": "B",
+      "explanation": "Justificativa…",
+      "alternatives": [
+        { "id": "A", "letter": "A", "content": "..." },
+        { "id": "B", "letter": "B", "content": "..." }
+      ]
+    }]</pre>
+          </div>
+        </div>`;
+      }catch(e){el.innerHTML=`<div class="empty" style="color:var(--danger)">${esc(e.message)}</div>`}
+    });
+
+    route('ingest',el=>{
+      el.innerHTML=`
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Upload via arquivo</div>
+          <div class="drop-zone" id="dz">
+            <div class="dz-icon">📂</div>
+            <div class="dz-text"><strong style="color:#fb923c">Clique</strong> ou arraste um arquivo .json<br><span style="font-size:12px;color:var(--text3)">O sistema valida, persiste e gera embeddings automaticamente</span></div>
+          </div>
+          <input type="file" id="fi" accept=".json" style="display:none">
+          <div id="prog" style="display:none;margin-top:12px;text-align:center"><span class="spinner" style="display:inline-block"></span><p style="font-size:13px;color:var(--text2);margin-top:8px">Processando…</p></div>
+          <div class="ingest-res" id="ir1"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Ou cole JSON aqui</div>
+          <textarea id="jpaste" class="inp" rows="8" style="font-family:monospace;font-size:12px" placeholder='[{"content":"...","subject":"..."}]'></textarea>
+          <button class="btn-accent" id="jsub" style="margin-top:12px">Processar JSON</button>
+          <div class="ingest-res" id="ir2"></div>
+        </div>`;
+
+      const dz=document.getElementById('dz'),fi=document.getElementById('fi');
+      async function processFile(file,rid){document.getElementById('prog').style.display='block';const text=await file.text();await processJson(text,rid);document.getElementById('prog').style.display='none'}
+      async function processJson(json,rid){const res=document.getElementById(rid);res.style.display='none';try{const blob=new Blob([json],{type:'application/json'});const fd=new FormData();fd.append('file',blob,'q.json');const r=await fetch('/api/admin/ingest',{method:'POST',body:fd});const d=await r.json();const ok=d.errors===0;res.className='ingest-res '+(ok?'ingest-ok':'ingest-err');res.style.display='block';res.innerHTML=`<strong>${ok?'Importação concluída':'Importação com erros'}</strong> — Salvas: ${d.saved} / Erros: ${d.errors}${d.messages?.length?`<div class="ingest-log">${d.messages.map(m=>esc(m)).join('\n')}</div>`:''}`; toast(ok?d.saved+' questões importadas!':d.errors+' erro(s).',ok?'ok':'danger')}catch(e){res.className='ingest-res ingest-err';res.style.display='block';res.textContent='Erro: '+e.message}}
+      dz.addEventListener('click',()=>fi.click());
+      dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+      dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+      dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files[0])processFile(e.dataTransfer.files[0],'ir1')});
+      fi.addEventListener('change',()=>{if(fi.files[0])processFile(fi.files[0],'ir1')});
+      document.getElementById('jsub').addEventListener('click',()=>{const t=document.getElementById('jpaste').value.trim();if(!t){toast('Cole um JSON válido.','info');return}processJson(t,'ir2')});
+    });
+
+    let qPage=0;
+    route('questions',async el=>{
+      qPage=0;
+      el.innerHTML=`
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+            <div class="card-title" style="margin-bottom:0">Banco de questões</div>
+            <div class="frow">
+              <input id="qsub" class="inp" style="width:170px" placeholder="Filtrar disciplina">
+              <select id="qdif" class="inp" style="width:130px"><option value="">Dificuldade</option><option>EASY</option><option>MEDIUM</option><option>HARD</option></select>
+              <button class="btn-accent" id="qfbtn">Buscar</button>
+            </div>
+          </div>
+          <div id="qtbl"></div>
+          <div class="pager" id="qpager"></div>
+        </div>`;
+      async function loadQ(){const tbl=document.getElementById('qtbl'),pgr=document.getElementById('qpager');spin(tbl);const s=document.getElementById('qsub').value,d=document.getElementById('qdif').value;const p=new URLSearchParams({limit:15,offset:qPage*15});if(s)p.set('subject',s);if(d)p.set('difficulty',d);
+        try{const qs=await api('/questions?'+p);if(!qs.length){tbl.innerHTML='<div class="empty">Nenhuma questão.</div>';pgr.innerHTML='';return}
+          tbl.innerHTML=`<table class="tbl"><thead><tr><th>ID</th><th>Disciplina</th><th>Tema</th><th>Dificuldade</th><th>Origem</th><th></th></tr></thead><tbody>${qs.map(q=>`<tr><td style="font-size:12px;color:var(--text3)">#${q.id}</td><td>${esc(q.subject||'—')}</td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(q.topic||'—')}</td><td>${badge(q.difficulty)}</td><td style="font-size:12px;color:var(--text3)">${esc(q.source||'—')}</td><td><button class="btn-del" onclick="delQ(${q.id})">Excluir</button></td></tr>`).join('')}</tbody></table>`;
+          pgr.innerHTML=`<button class="pager-btn" ${qPage===0?'disabled':''} onclick="qPage--;loadQ()">‹</button><span class="pager-btn on">Pág ${qPage+1}</span><button class="pager-btn" ${qs.length<15?'disabled':''} onclick="qPage++;loadQ()">›</button>`
+        }catch(e){tbl.innerHTML=`<div class="empty" style="color:var(--danger)">${esc(e.message)}</div>`}}
+      window.loadQ=loadQ;
+      document.getElementById('qfbtn').addEventListener('click',()=>{qPage=0;loadQ()});
+      loadQ();
+    });
+    window.delQ=async function(id){if(!confirm('Excluir questão #'+id+'?'))return;try{await DEL('/questions/'+id);toast('Excluída.','ok');window.loadQ?.()}catch(e){toast(e.message,'danger')}};
+
+    route('theory',async el=>{
+      el.innerHTML=`
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Adicionar conteúdo</div>
+          <div class="grid2">
+            <div><label>Disciplina</label><input id="ts" class="inp" placeholder="Direito Administrativo"></div>
+            <div><label>Tema</label><input id="tt" class="inp" placeholder="Poderes Administrativos"></div>
+          </div>
+          <label>Título</label><input id="ttit" class="inp" placeholder="Poder Discricionário vs. Vinculado">
+          <label>Conteúdo</label><textarea id="tb" class="inp" rows="5" placeholder="Texto completo…"></textarea>
+          <button class="btn-accent" id="thsave" style="margin-top:12px">Salvar</button>
+        </div>
+        <div class="card"><div class="card-title">Conteúdos cadastrados</div><div id="tlist"></div></div>`;
+      async function loadT(){const l=document.getElementById('tlist');spin(l);try{const items=await api('/theory?limit=20&offset=0');if(!items.length){l.innerHTML='<div class="empty">Nenhum conteúdo.</div>';return}l.innerHTML=`<table class="tbl"><thead><tr><th>Disciplina</th><th>Tema</th><th>Título</th><th>Data</th><th></th></tr></thead><tbody>${items.map(t=>`<tr><td>${esc(t.subject)}</td><td>${esc(t.topic||'—')}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.title)}</td><td style="font-size:12px;color:var(--text3)">${fmtDate(t.createdAt)}</td><td><button class="btn-del" onclick="delT(${t.id})">Excluir</button></td></tr>`).join('')}</tbody></table>`}catch(e){l.innerHTML=`<div class="empty" style="color:var(--danger)">${esc(e.message)}</div>`}}
+      window.loadT=loadT;
+      document.getElementById('thsave').addEventListener('click',async()=>{const btn=document.getElementById('thsave');btn.disabled=true;btn.textContent='Salvando…';try{await POST('/theory',{subject:document.getElementById('ts').value,topic:document.getElementById('tt').value,title:document.getElementById('ttit').value,body:document.getElementById('tb').value,tags:[]});toast('Salvo!','ok');['ts','tt','ttit','tb'].forEach(id=>document.getElementById(id).value='');loadT()}catch(e){toast(e.message,'danger')}finally{btn.disabled=false;btn.textContent='Salvar'}});
+      loadT();
+    });
+    window.delT=async function(id){if(!confirm('Excluir conteúdo?'))return;try{await DEL('/theory/'+id);toast('Excluído.','ok');window.loadT?.()}catch(e){toast(e.message,'danger')}};
+
+    route('aichat',el=>{
+      el.innerHTML=`<div class="card"><div class="card-title">Chat direto com o modelo local</div><div id="ac"></div></div>`;
+      mountChat(document.getElementById('ac'),'admin-'+Date.now());
+    });
+
+    route('embeddings',el=>{
+      el.innerHTML=`
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Testar busca vetorial (RAG)</div>
+          <div class="frow">
+            <input id="rq" class="inp" style="flex:1" placeholder="Ex: Quais são os princípios da Adm. Pública?">
+            <button class="btn-accent" id="rbtn">Consultar RAG</button>
+          </div>
+          <div id="rres" style="margin-top:14px;display:none"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Indexar conteúdo manualmente</div>
+          <div class="grid2">
+            <div><label>ID de referência</label><input id="eid" class="inp" placeholder="custom-001"></div>
+            <div><label>Tipo</label><select id="etype" class="inp"><option>THEORY</option><option>QUESTION</option><option>CUSTOM</option></select></div>
+          </div>
+          <label>Conteúdo</label><textarea id="econtent" class="inp" rows="4" placeholder="Texto a ser embedado e indexado…"></textarea>
+          <button class="btn-accent" id="esave" style="margin-top:12px">Indexar no pgvector</button>
+          <div id="eres" style="margin-top:10px;font-size:13px"></div>
+        </div>`;
+      document.getElementById('rbtn').addEventListener('click',async()=>{const btn=document.getElementById('rbtn'),res=document.getElementById('rres'),q=document.getElementById('rq').value.trim();if(!q){toast('Digite uma pergunta.','info');return}btn.disabled=true;btn.textContent='Consultando…';res.style.display='none';try{const d=await POST('/ai/rag',{question:q});res.style.display='block';res.innerHTML=`<div style="padding:14px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)"><div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">Resposta RAG</div><p style="font-size:13.5px;line-height:1.7;white-space:pre-wrap">${esc(d.answer||'')}</p></div>`}catch(e){toast(e.message,'danger')}finally{btn.disabled=false;btn.textContent='Consultar RAG'}});
+      document.getElementById('esave').addEventListener('click',async()=>{const btn=document.getElementById('esave'),res=document.getElementById('eres'),content=document.getElementById('econtent').value.trim(),refId=document.getElementById('eid').value.trim(),refType=document.getElementById('etype').value;if(!content||!refId){toast('Preencha todos os campos.','info');return}btn.disabled=true;btn.textContent='Indexando…';res.textContent='';try{await POST('/ai/ingest',{content,referenceId:refId,referenceType:refType});res.textContent='Conteúdo indexado.';res.style.color='var(--ok)';toast('Indexado!','ok')}catch(e){res.textContent='Erro: '+e.message;res.style.color='var(--danger)'}finally{btn.disabled=false;btn.textContent='Indexar no pgvector'}});
+    });
+
+    applyTheme(localStorage.getItem(THEME_KEY)||'light');
+    document.getElementById('btn-theme').addEventListener('click',toggleTheme);
+    handleRoute();
+</script>
+</body>
+</html>

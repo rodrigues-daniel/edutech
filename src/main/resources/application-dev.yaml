@@ -1,0 +1,12 @@
+# application-dev.yml
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/edutech_dev
+
+logging:
+  level:
+    br.com.edutech: DEBUG
+    dev.langchain4j: DEBUG
+
+ollama:
+  base-url: http://localhost:11434
